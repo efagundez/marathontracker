@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MarathonTracker.MAUI.ViewModels"
+             x:Class="MarathonTracker.MAUI.MainPage"
+             x:DataType="viewmodels:MainViewModel"
+             Title="MarathonTracker Pro">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" HorizontalOptions="Center">
+            
+            <Label Text="🏃 MarathonTracker Pro"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Primary}" />
+
+            <Label Text="Cliente Multiplataforma .NET MAUI"
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+            <Border Padding="15" StrokeShape="RoundRectangle 10" Margin="0,10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Identificador Corredor:" FontAttributes="Bold" />
+                    <Entry Text="{Binding RunnerId}" Placeholder="ID Corredor" />
+
+                    <Label Text="Categoría:" FontAttributes="Bold" />
+                    <Entry Text="{Binding Category}" Placeholder="Categoría" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="15" StrokeShape="RoundRectangle 10" BackgroundColor="#F0F4F8">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Última Posición GPS Capturada:" FontAttributes="Bold" />
+                    <HorizontalStackLayout Spacing="15">
+                        <Label Text="{Binding CurrentLatitude, StringFormat='Lat: {0:F5}'}" />
+                        <Label Text="{Binding CurrentLongitude, StringFormat='Lon: {0:F5}'}" />
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding StatusMessage}" FontAttributes="Italic" TextColor="DarkSlateGray" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="{Binding IsTracking, Converter={StaticResource Key=StringConverter}, FallbackValue='Iniciar Tracking en Vivo'}"
+                    Command="{Binding ToggleTrackingCommand}"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    BackgroundColor="{Binding IsTracking, Converter={StaticResource Key=ColorConverter}, FallbackValue='#512BD4'}"
+                    TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
