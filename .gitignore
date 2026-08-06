@@ -1,3 +1,10 @@
+# .NET / C#
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docstates
+
 # Node / NestJS
 node_modules/
 dist/
@@ -21,4 +28,5 @@ DerivedData/
 
 # OS / IDE
 .vscode/
+.vs/
 *.swp
