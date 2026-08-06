@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/MarathonTracker.API/MarathonTracker.API.csproj" />
+  </Folder>
   <Folder Name="/shared/">
     <Project Path="shared/MarathonTracker.Contracts/MarathonTracker.Contracts.csproj" />
   </Folder>
